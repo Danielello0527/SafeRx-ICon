@@ -1,0 +1,9 @@
+{
+  "n_drugs": 464,
+  "n_atc_individuals": 880,
+  "n_enzyme_individuals": 23,
+  "n_target_individuals": 1149,
+  "population_time_sec": 0.1827,
+  "reasoning_time_sec": 2.7221,
+  "consistent": true
+}

@@ -1,0 +1,42 @@
+{
+  "dl_expressivity": "ALCHI + SWRL (OWL 2 DL: gerarchie di classi e propriet\u00e0, inverse, simmetriche, restrizioni esistenziali, disgiunzioni)",
+  "tbox": {
+    "n_classes": 32,
+    "n_object_properties": 14,
+    "n_swrl_rules": 3,
+    "n_tbox_rdf_triples": 355
+  },
+  "abox": {
+    "n_individuals_total": 2516,
+    "n_drugs": 464,
+    "n_enzymes": 23,
+    "n_targets": 1149,
+    "n_atc_nodes": 880,
+    "n_raw_rdf_triples": 13792,
+    "n_materialized_rdf_triples": 47421,
+    "n_inferred_rdf_triples": 33629
+  },
+  "inferences": {
+    "defined_class_instances": {
+      "InibitoreCYP3A4": 3,
+      "SubstratoCYP3A4": 33,
+      "InibitoreCYP2D6": 1,
+      "SubstratoCYP2D6": 29,
+      "InibitoreCYP2C9": 1,
+      "SubstratoCYP2C9": 16,
+      "FarmacoRischioCardiotossico": 80,
+      "FarmacoConTargetIonico": 161
+    },
+    "swrl_rischioAccumulo_edges": 147,
+    "swrl_rischioSinergia_edges": 33158
+  },
+  "reasoning": {
+    "n_drugs": 464,
+    "n_atc_individuals": 880,
+    "n_enzyme_individuals": 23,
+    "n_target_individuals": 1149,
+    "population_time_sec": 0.1827,
+    "reasoning_time_sec": 2.7221,
+    "consistent": true
+  }
+}

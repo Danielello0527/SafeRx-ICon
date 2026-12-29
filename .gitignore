@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Data & Large Artifacts
+data/raw/*.csv
+data/raw/*.tsv
+data/raw/*.json
+data/raw/*.zip
+data/raw/*.gz
+data/processed/*.csv
+data/processed/*.parquet
+data/processed/*.pkl
+data/processed/*.npz
+*.owl.materialized*
+
+# Logs
+*.log
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store

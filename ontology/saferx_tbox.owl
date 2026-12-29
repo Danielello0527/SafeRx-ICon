@@ -1,0 +1,562 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://saferx.uniba.it/ontology/saferx.owl"
+         xmlns="http://saferx.uniba.it/ontology/saferx.owl#"
+         xmlns:swrl="http://www.w3.org/2003/11/swrl#">
+
+<owl:Ontology rdf:about="http://saferx.uniba.it/ontology/saferx.owl"/>
+
+<owl:ObjectProperty rdf:about="#agisceSu">
+  <rdfs:domain rdf:resource="#Farmaco"/>
+  <rdfs:range rdf:resource="#EntitaBiologica"/>
+  <owl:inverseOf rdf:resource="#subisceAzioneDa"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#subisceAzioneDa">
+  <rdfs:domain rdf:resource="#EntitaBiologica"/>
+  <rdfs:range rdf:resource="#Farmaco"/>
+  <owl:inverseOf rdf:resource="#agisceSu"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#inibisce">
+  <rdfs:subPropertyOf rdf:resource="#agisceSu"/>
+  <rdfs:domain rdf:resource="#Farmaco"/>
+  <rdfs:range rdf:resource="#EntitaBiologica"/>
+  <owl:inverseOf rdf:resource="#inibitoDa"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#inibitoDa">
+  <rdfs:subPropertyOf rdf:resource="#subisceAzioneDa"/>
+  <rdfs:domain rdf:resource="#EntitaBiologica"/>
+  <rdfs:range rdf:resource="#Farmaco"/>
+  <owl:inverseOf rdf:resource="#inibisce"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#induce">
+  <rdfs:subPropertyOf rdf:resource="#agisceSu"/>
+  <rdfs:domain rdf:resource="#Farmaco"/>
+  <rdfs:range rdf:resource="#EntitaBiologica"/>
+  <owl:inverseOf rdf:resource="#indottoDa"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#indottoDa">
+  <rdfs:subPropertyOf rdf:resource="#subisceAzioneDa"/>
+  <rdfs:domain rdf:resource="#EntitaBiologica"/>
+  <rdfs:range rdf:resource="#Farmaco"/>
+  <owl:inverseOf rdf:resource="#induce"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#metabolizzatoDa">
+  <rdfs:domain rdf:resource="#Farmaco"/>
+  <rdfs:range rdf:resource="#Enzima"/>
+  <owl:inverseOf rdf:resource="#metabolizza"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#metabolizza">
+  <rdfs:domain rdf:resource="#Enzima"/>
+  <rdfs:range rdf:resource="#Farmaco"/>
+  <owl:inverseOf rdf:resource="#metabolizzatoDa"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#haTarget">
+  <rdfs:subPropertyOf rdf:resource="#agisceSu"/>
+  <rdfs:domain rdf:resource="#Farmaco"/>
+  <rdfs:range rdf:resource="#TargetProteico"/>
+  <owl:inverseOf rdf:resource="#targetDi"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#targetDi">
+  <rdfs:subPropertyOf rdf:resource="#subisceAzioneDa"/>
+  <rdfs:domain rdf:resource="#TargetProteico"/>
+  <rdfs:range rdf:resource="#Farmaco"/>
+  <owl:inverseOf rdf:resource="#haTarget"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#appartieneAClasseATC">
+  <rdfs:domain rdf:resource="#Farmaco"/>
+  <rdfs:range rdf:resource="#ClasseATC"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#interagisceCon">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+  <rdfs:domain rdf:resource="#Farmaco"/>
+  <rdfs:range rdf:resource="#Farmaco"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#rischioAccumulo">
+  <rdfs:domain rdf:resource="#Farmaco"/>
+  <rdfs:range rdf:resource="#Farmaco"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#rischioSinergia">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+  <rdfs:domain rdf:resource="#Farmaco"/>
+  <rdfs:range rdf:resource="#Farmaco"/>
+</owl:ObjectProperty>
+
+<owl:Class rdf:about="#Farmaco">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#EntitaBiologica">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ClasseATC">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ClasseATC_L1">
+  <rdfs:subClassOf rdf:resource="#ClasseATC"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ClasseATC_L2">
+  <rdfs:subClassOf rdf:resource="#ClasseATC_L1"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ClasseATC_L3">
+  <rdfs:subClassOf rdf:resource="#ClasseATC_L2"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ClasseATC_L4">
+  <rdfs:subClassOf rdf:resource="#ClasseATC_L3"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ClasseATC_L5">
+  <rdfs:subClassOf rdf:resource="#ClasseATC_L4"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Enzima">
+  <rdfs:subClassOf rdf:resource="#EntitaBiologica"/>
+  <owl:disjointWith rdf:resource="#TargetProteico"/>
+</owl:Class>
+
+<owl:Class rdf:about="#EnzimaCYP450">
+  <rdfs:subClassOf rdf:resource="#Enzima"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CYP3A4">
+  <rdfs:subClassOf rdf:resource="#EnzimaCYP450"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CYP2D6">
+  <rdfs:subClassOf rdf:resource="#EnzimaCYP450"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CYP2C9">
+  <rdfs:subClassOf rdf:resource="#EnzimaCYP450"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CYP2C19">
+  <rdfs:subClassOf rdf:resource="#EnzimaCYP450"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CYP1A2">
+  <rdfs:subClassOf rdf:resource="#EnzimaCYP450"/>
+</owl:Class>
+
+<owl:Class rdf:about="#AltroEnzimaCYP">
+  <rdfs:subClassOf rdf:resource="#EnzimaCYP450"/>
+</owl:Class>
+
+<owl:Class rdf:about="#TargetProteico">
+  <rdfs:subClassOf rdf:resource="#EntitaBiologica"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CanaleIonico">
+  <rdfs:subClassOf rdf:resource="#TargetProteico"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CanaleHERG">
+  <rdfs:subClassOf rdf:resource="#CanaleIonico"/>
+</owl:Class>
+
+<owl:Class rdf:about="#RecettoreGPCR">
+  <rdfs:subClassOf rdf:resource="#TargetProteico"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Chinasi">
+  <rdfs:subClassOf rdf:resource="#TargetProteico"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Trasportatore">
+  <rdfs:subClassOf rdf:resource="#TargetProteico"/>
+</owl:Class>
+
+<owl:Class rdf:about="#RecettoreNucleare">
+  <rdfs:subClassOf rdf:resource="#TargetProteico"/>
+</owl:Class>
+
+<owl:Class rdf:about="#AltroTarget">
+  <rdfs:subClassOf rdf:resource="#TargetProteico"/>
+</owl:Class>
+
+<owl:Class rdf:about="#InibitoreCYP3A4">
+  <rdfs:subClassOf rdf:resource="#Farmaco"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Farmaco"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#inibisce"/>
+          <owl:someValuesFrom rdf:resource="#CYP3A4"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#SubstratoCYP3A4">
+  <rdfs:subClassOf rdf:resource="#Farmaco"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Farmaco"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#metabolizzatoDa"/>
+          <owl:someValuesFrom rdf:resource="#CYP3A4"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#InibitoreCYP2D6">
+  <rdfs:subClassOf rdf:resource="#Farmaco"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Farmaco"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#inibisce"/>
+          <owl:someValuesFrom rdf:resource="#CYP2D6"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#SubstratoCYP2D6">
+  <rdfs:subClassOf rdf:resource="#Farmaco"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Farmaco"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#metabolizzatoDa"/>
+          <owl:someValuesFrom rdf:resource="#CYP2D6"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#InibitoreCYP2C9">
+  <rdfs:subClassOf rdf:resource="#Farmaco"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Farmaco"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#inibisce"/>
+          <owl:someValuesFrom rdf:resource="#CYP2C9"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#SubstratoCYP2C9">
+  <rdfs:subClassOf rdf:resource="#Farmaco"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Farmaco"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#metabolizzatoDa"/>
+          <owl:someValuesFrom rdf:resource="#CYP2C9"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#FarmacoRischioCardiotossico">
+  <rdfs:subClassOf rdf:resource="#Farmaco"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Farmaco"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#agisceSu"/>
+          <owl:someValuesFrom rdf:resource="#CanaleHERG"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#FarmacoConTargetIonico">
+  <rdfs:subClassOf rdf:resource="#Farmaco"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Farmaco"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#haTarget"/>
+          <owl:someValuesFrom rdf:resource="#CanaleIonico"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<swrl:Variable rdf:about="urn:swrl#d1"/>
+
+<swrl:Variable rdf:about="urn:swrl#d2"/>
+
+<swrl:Variable rdf:about="urn:swrl#e"/>
+
+<swrl:Variable rdf:about="urn:swrl#t"/>
+
+<swrl:Variable rdf:about="urn:swrl#c"/>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Farmaco"/>
+          <swrl:argument1 rdf:resource="urn:swrl#d1"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:ClassAtom>
+              <swrl:classPredicate rdf:resource="#Farmaco"/>
+              <swrl:argument1 rdf:resource="urn:swrl#d2"/>
+            </swrl:ClassAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:ClassAtom>
+                  <swrl:classPredicate rdf:resource="#ClasseATC_L4"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#c"/>
+                </swrl:ClassAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:IndividualPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#appartieneAClasseATC"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#d1"/>
+                      <swrl:argument2 rdf:resource="urn:swrl#c"/>
+                    </swrl:IndividualPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first>
+                        <swrl:IndividualPropertyAtom>
+                          <swrl:propertyPredicate rdf:resource="#appartieneAClasseATC"/>
+                          <swrl:argument1 rdf:resource="urn:swrl#d2"/>
+                          <swrl:argument2 rdf:resource="urn:swrl#c"/>
+                        </swrl:IndividualPropertyAtom>
+                      </rdf:first>
+                      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#rischioSinergia"/>
+          <swrl:argument1 rdf:resource="urn:swrl#d1"/>
+          <swrl:argument2 rdf:resource="urn:swrl#d2"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Farmaco"/>
+          <swrl:argument1 rdf:resource="urn:swrl#d1"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:ClassAtom>
+              <swrl:classPredicate rdf:resource="#Farmaco"/>
+              <swrl:argument1 rdf:resource="urn:swrl#d2"/>
+            </swrl:ClassAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:ClassAtom>
+                  <swrl:classPredicate rdf:resource="#TargetProteico"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#t"/>
+                </swrl:ClassAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:IndividualPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#haTarget"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#d1"/>
+                      <swrl:argument2 rdf:resource="urn:swrl#t"/>
+                    </swrl:IndividualPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first>
+                        <swrl:IndividualPropertyAtom>
+                          <swrl:propertyPredicate rdf:resource="#haTarget"/>
+                          <swrl:argument1 rdf:resource="urn:swrl#d2"/>
+                          <swrl:argument2 rdf:resource="urn:swrl#t"/>
+                        </swrl:IndividualPropertyAtom>
+                      </rdf:first>
+                      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#rischioSinergia"/>
+          <swrl:argument1 rdf:resource="urn:swrl#d1"/>
+          <swrl:argument2 rdf:resource="urn:swrl#d2"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Farmaco"/>
+          <swrl:argument1 rdf:resource="urn:swrl#d1"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:ClassAtom>
+              <swrl:classPredicate rdf:resource="#Farmaco"/>
+              <swrl:argument1 rdf:resource="urn:swrl#d2"/>
+            </swrl:ClassAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:ClassAtom>
+                  <swrl:classPredicate rdf:resource="#Enzima"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#e"/>
+                </swrl:ClassAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:IndividualPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#inibisce"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#d1"/>
+                      <swrl:argument2 rdf:resource="urn:swrl#e"/>
+                    </swrl:IndividualPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first>
+                        <swrl:IndividualPropertyAtom>
+                          <swrl:propertyPredicate rdf:resource="#metabolizzatoDa"/>
+                          <swrl:argument1 rdf:resource="urn:swrl#d2"/>
+                          <swrl:argument2 rdf:resource="urn:swrl#e"/>
+                        </swrl:IndividualPropertyAtom>
+                      </rdf:first>
+                      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#rischioAccumulo"/>
+          <swrl:argument1 rdf:resource="urn:swrl#d1"/>
+          <swrl:argument2 rdf:resource="urn:swrl#d2"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#CanaleIonico"/>
+    <rdf:Description rdf:about="#RecettoreGPCR"/>
+    <rdf:Description rdf:about="#Chinasi"/>
+    <rdf:Description rdf:about="#Trasportatore"/>
+    <rdf:Description rdf:about="#RecettoreNucleare"/>
+    <rdf:Description rdf:about="#AltroTarget"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#CYP3A4"/>
+    <rdf:Description rdf:about="#CYP2D6"/>
+    <rdf:Description rdf:about="#CYP2C9"/>
+    <rdf:Description rdf:about="#CYP2C19"/>
+    <rdf:Description rdf:about="#CYP1A2"/>
+    <rdf:Description rdf:about="#AltroEnzimaCYP"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Farmaco"/>
+    <rdf:Description rdf:about="#EntitaBiologica"/>
+    <rdf:Description rdf:about="#ClasseATC"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+
+</rdf:RDF>
