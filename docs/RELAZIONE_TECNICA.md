@@ -1,6 +1,17 @@
 # SafeRx — Documentazione Tecnica Finale
 
-Sistema ibrido **ML + OntoBK** per la predizione di interazioni farmacologiche (**Drug-Drug Interactions — DDI**) basato su ontologia OWL 2 DL, regole di inferenza SWRL, Knowledge Graph Embeddings e apprendimento supervisionato.
+**Insegnamento:** Ingegneria della Conoscenza (ICon — A.D. 063507, A.A. 2026/2027)  
+**Repository:** https://github.com/Danielello0527/SafeRx-ICon
+
+## Componenti del Gruppo
+
+| # | Nome e Cognome | Matricola | Email Istituzionale |
+| :-: | :--- | :--- | :--- |
+| 1 | Daniele Lepore | `[INSERIRE MATRICOLA]` | `d.lepore4@studenti.uniba.it` |
+| 2 | `[INSERIRE NOME E COGNOME]` | `[INSERIRE MATRICOLA]` | `[INSERIRE UTENZA]@studenti.uniba.it` |
+| 3 | `[INSERIRE NOME E COGNOME]` | `[INSERIRE MATRICOLA]` | `[INSERIRE UTENZA]@studenti.uniba.it` |
+
+> Sistema ibrido **ML + OntoBK** per la predizione di interazioni farmacologiche (**Drug-Drug Interactions — DDI**) basato su ontologia OWL 2 DL, regole di inferenza SWRL, Knowledge Graph Embeddings e apprendimento supervisionato.
 
 ## Temi del Corso Affrontati
 
